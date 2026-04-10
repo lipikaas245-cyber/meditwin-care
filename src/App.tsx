@@ -3,8 +3,21 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import SplashScreen from "./pages/SplashScreen";
+import PatientHome from "./pages/PatientHome";
+import ScanScreen from "./pages/ScanScreen";
+import ResultScreen from "./pages/ResultScreen";
+import ScheduleScreen from "./pages/ScheduleScreen";
+import PillBoxScreen from "./pages/PillBoxScreen";
+import ProofOfIntake from "./pages/ProofOfIntake";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
+import PatientDetail from "./pages/PatientDetail";
+import AlertsScreen from "./pages/AlertsScreen";
+import ReportsScreen from "./pages/ReportsScreen";
+import PrescriptionUpload from "./pages/PrescriptionUpload";
+import EmergencyScreen from "./pages/EmergencyScreen";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -15,8 +28,20 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/" element={<SplashScreen />} />
+          <Route path="/home" element={<PatientHome />} />
+          <Route path="/scan" element={<ScanScreen />} />
+          <Route path="/result" element={<ResultScreen />} />
+          <Route path="/schedule" element={<ScheduleScreen />} />
+          <Route path="/pillbox" element={<PillBoxScreen />} />
+          <Route path="/proof" element={<ProofOfIntake />} />
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/patient/:id" element={<PatientDetail />} />
+          <Route path="/admin/alerts" element={<AlertsScreen />} />
+          <Route path="/admin/reports" element={<ReportsScreen />} />
+          <Route path="/admin/upload" element={<PrescriptionUpload />} />
+          <Route path="/admin/emergency" element={<EmergencyScreen />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
