@@ -17,6 +17,12 @@ import AlertsScreen from "./pages/AlertsScreen";
 import ReportsScreen from "./pages/ReportsScreen";
 import PrescriptionUpload from "./pages/PrescriptionUpload";
 import EmergencyScreen from "./pages/EmergencyScreen";
+import DigitalTwinScreen from "./pages/DigitalTwinScreen";
+import DoctorNetworkScreen from "./pages/DoctorNetworkScreen";
+import AIChatScreen from "./pages/AIChatScreen";
+import SmartRemindersScreen from "./pages/SmartRemindersScreen";
+import MedicineClassificationScreen from "./pages/MedicineClassificationScreen";
+import HealthRecordsScreen from "./pages/HealthRecordsScreen";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -35,6 +41,12 @@ const App = () => (
           <Route path="/schedule" element={<ScheduleScreen />} />
           <Route path="/pillbox" element={<PillBoxScreen />} />
           <Route path="/proof" element={<ProofOfIntake />} />
+          <Route path="/digital-twin" element={<DigitalTwinScreen />} />
+          <Route path="/doctors" element={<DoctorNetworkScreen />} />
+          <Route path="/ai-chat" element={<AIChatScreen />} />
+          <Route path="/smart-reminders" element={<SmartRemindersScreen />} />
+          <Route path="/medicine-guide" element={<MedicineClassificationScreen />} />
+          <Route path="/health-records" element={<HealthRecordsScreen />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/patient/:id" element={<PatientDetail />} />
