@@ -8,7 +8,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const botResponses: Record<string, string> = {
   default:
-    "I'm MediRead AI, your medical assistant. I can help with medicine information, side effects, dosage guidance, and more. What would you like to know?",
+    "I'm MediTwin AI, your medical assistant. I can help with medicine information, side effects, dosage guidance, and more. What would you like to know?",
   paracetamol:
     "**Paracetamol (Acetaminophen)** is used to treat mild-moderate pain and fever.\n\n• **Dosage**: 500mg–1g every 4-6 hours\n• **Max**: 4g/day\n• **Take with**: Water, with or without food\n• ⚠️ **Avoid**: Alcohol, other paracetamol-containing medicines\n\nWould you like to add this to your schedule?",
   headache:
@@ -27,7 +27,7 @@ const getResponse = (input: string): string => {
 const AIChatScreen = () => {
   const navigate = useNavigate();
   const [messages, setMessages] = useState<Msg[]>([
-    { role: "assistant", content: "Hi! I'm MediRead AI 🤖\n\nAsk me about medicines, dosage, side effects, or health queries. I can also suggest a doctor if needed." },
+    { role: "assistant", content: "Hi! I'm MediTwin AI 🤖\n\nAsk me about medicines, dosage, side effects, or health queries. I can also suggest a doctor if needed." },
   ]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
@@ -61,7 +61,7 @@ const AIChatScreen = () => {
             <Bot className="text-primary" size={16} />
           </div>
           <div>
-            <p className="font-semibold text-foreground text-sm">MediRead AI</p>
+            <p className="font-semibold text-foreground text-sm">MediTwin AI</p>
             <p className="text-[10px] text-success">● Online</p>
           </div>
         </div>
