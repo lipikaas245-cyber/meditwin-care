@@ -10,6 +10,9 @@ import ResultScreen from "./pages/ResultScreen";
 import ScheduleScreen from "./pages/ScheduleScreen";
 import PillBoxScreen from "./pages/PillBoxScreen";
 import ProofOfIntake from "./pages/ProofOfIntake";
+import ServicesScreen from "./pages/ServicesScreen";
+import HealthRecordsScreen from "./pages/HealthRecordsScreen";
+import ProfileScreen from "./pages/ProfileScreen";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import PatientDetail from "./pages/PatientDetail";
@@ -22,7 +25,6 @@ import DoctorNetworkScreen from "./pages/DoctorNetworkScreen";
 import AIChatScreen from "./pages/AIChatScreen";
 import SmartRemindersScreen from "./pages/SmartRemindersScreen";
 import MedicineClassificationScreen from "./pages/MedicineClassificationScreen";
-import HealthRecordsScreen from "./pages/HealthRecordsScreen";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,12 +43,14 @@ const App = () => (
           <Route path="/schedule" element={<ScheduleScreen />} />
           <Route path="/pillbox" element={<PillBoxScreen />} />
           <Route path="/proof" element={<ProofOfIntake />} />
+          <Route path="/services" element={<ServicesScreen />} />
+          <Route path="/health-records" element={<HealthRecordsScreen />} />
+          <Route path="/profile" element={<ProfileScreen />} />
           <Route path="/digital-twin" element={<DigitalTwinScreen />} />
           <Route path="/doctors" element={<DoctorNetworkScreen />} />
           <Route path="/ai-chat" element={<AIChatScreen />} />
           <Route path="/smart-reminders" element={<SmartRemindersScreen />} />
           <Route path="/medicine-guide" element={<MedicineClassificationScreen />} />
-          <Route path="/health-records" element={<HealthRecordsScreen />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/patient/:id" element={<PatientDetail />} />

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import MediReadLogo from "@/components/MediReadLogo";
+import MediTwinLogo from "@/components/MediTwinLogo";
 
 const SplashScreen = () => {
   const navigate = useNavigate();
@@ -19,7 +19,7 @@ const SplashScreen = () => {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="flex flex-col items-center gap-6"
       >
-        <MediReadLogo size={120} />
+        <MediTwinLogo size={120} />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -27,10 +27,10 @@ const SplashScreen = () => {
           className="text-center"
         >
           <h1 className="text-4xl font-bold text-foreground tracking-tight">
-            Medi<span className="text-primary">Read</span>
+            Medi<span className="text-primary">Twin</span>
           </h1>
           <p className="text-muted-foreground mt-2 text-sm font-medium tracking-wide">
-            Scan. Verify. Take Safely.
+            Your Intelligent Medication Companion
           </p>
         </motion.div>
         <motion.div
