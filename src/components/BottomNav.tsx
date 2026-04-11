@@ -1,11 +1,12 @@
-import { Home, ScanLine, CalendarClock, Pill } from "lucide-react";
+import { Home, ScanLine, LayoutGrid, FileText, User } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const navItems = [
   { icon: Home, label: "Home", path: "/home" },
   { icon: ScanLine, label: "Scan", path: "/scan" },
-  { icon: CalendarClock, label: "Schedule", path: "/schedule" },
-  { icon: Pill, label: "Pill Box", path: "/pillbox" },
+  { icon: LayoutGrid, label: "Services", path: "/services" },
+  { icon: FileText, label: "Records", path: "/health-records" },
+  { icon: User, label: "Profile", path: "/profile" },
 ];
 
 const BottomNav = () => {
@@ -21,7 +22,7 @@ const BottomNav = () => {
             <button
               key={path}
               onClick={() => navigate(path)}
-              className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg transition-colors ${
+              className={`flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-lg transition-colors ${
                 active ? "text-primary" : "text-muted-foreground"
               }`}
             >
