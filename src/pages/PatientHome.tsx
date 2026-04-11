@@ -1,14 +1,19 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ScanLine, Pill, CalendarClock } from "lucide-react";
+import { ScanLine, Pill, CalendarClock, Brain, Stethoscope, Volume2, BookOpen, FileText } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import BottomNav from "@/components/BottomNav";
 import MediReadLogo from "@/components/MediReadLogo";
 
 const actions = [
   { icon: ScanLine, label: "Scan Prescription", desc: "AI-powered scan", path: "/scan", delay: 0.1 },
-  { icon: Pill, label: "Scan Tablet", desc: "Verify your medicine", path: "/scan", delay: 0.2 },
-  { icon: CalendarClock, label: "View My Schedule", desc: "Reminders & doses", path: "/schedule", delay: 0.3 },
+  { icon: Pill, label: "Scan Tablet", desc: "Verify your medicine", path: "/scan", delay: 0.15 },
+  { icon: CalendarClock, label: "View My Schedule", desc: "Reminders & doses", path: "/schedule", delay: 0.2 },
+  { icon: Brain, label: "Digital Twin", desc: "AI health insights", path: "/digital-twin", delay: 0.25 },
+  { icon: Stethoscope, label: "Doctor Network", desc: "Find & book doctors", path: "/doctors", delay: 0.3 },
+  { icon: Volume2, label: "Smart Reminders", desc: "Escalating alerts", path: "/smart-reminders", delay: 0.35 },
+  { icon: BookOpen, label: "Medicine Guide", desc: "Classification & usage", path: "/medicine-guide", delay: 0.4 },
+  { icon: FileText, label: "Health Records", desc: "Unified timeline", path: "/health-records", delay: 0.45 },
 ];
 
 const PatientHome = () => {
@@ -63,7 +68,7 @@ const PatientHome = () => {
         <motion.button
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.6 }}
           onClick={() => navigate("/admin")}
           className="w-full mt-6 text-center text-xs text-muted-foreground underline underline-offset-2"
         >
