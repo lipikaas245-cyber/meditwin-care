@@ -53,6 +53,8 @@ const App = () => (
           <Route path="/ai-chat" element={<AIChatScreen />} />
           <Route path="/smart-reminders" element={<SmartRemindersScreen />} />
           <Route path="/medicine-guide" element={<MedicineClassificationScreen />} />
+          <Route path="/credits" element={<CreditsScreen />} />
+          <Route path="/subscription" element={<SubscriptionScreen />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/patient/:id" element={<PatientDetail />} />
