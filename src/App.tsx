@@ -25,6 +25,8 @@ import DoctorNetworkScreen from "./pages/DoctorNetworkScreen";
 import AIChatScreen from "./pages/AIChatScreen";
 import SmartRemindersScreen from "./pages/SmartRemindersScreen";
 import MedicineClassificationScreen from "./pages/MedicineClassificationScreen";
+import CreditsScreen from "./pages/CreditsScreen";
+import SubscriptionScreen from "./pages/SubscriptionScreen";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
