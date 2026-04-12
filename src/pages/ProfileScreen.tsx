@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   User, Bell, Users, Shield, CreditCard, Wifi, WifiOff,
-  ChevronRight, Moon, Globe, Trophy, LogOut
+  ChevronRight, Moon, Globe, Trophy, LogOut, Info, Volume2
 } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import BottomNav from "@/components/BottomNav";
@@ -12,6 +12,7 @@ const menuSections = [
     title: "Account",
     items: [
       { icon: Bell, label: "Notification Settings", path: null },
+      { icon: Volume2, label: "Voice Settings", desc: "TTS & language", path: null },
       { icon: Users, label: "Family Mode", desc: "Manage profiles", path: null },
       { icon: Moon, label: "Appearance", desc: "Dark mode", path: null },
       { icon: Globe, label: "Language", desc: "English", path: null },
@@ -28,7 +29,13 @@ const menuSections = [
   {
     title: "Subscription",
     items: [
-      { icon: CreditCard, label: "MediTwin+", desc: "Upgrade to Premium", path: null },
+      { icon: CreditCard, label: "MediTwin+", desc: "Upgrade to Premium", path: "/subscription" },
+    ],
+  },
+  {
+    title: "About",
+    items: [
+      { icon: Info, label: "Credits", desc: "About MediTwin", path: "/credits" },
     ],
   },
 ];
@@ -93,13 +100,34 @@ const ProfileScreen = () => {
           <p className="text-[10px] text-muted-foreground mt-1">70% to Gold Badge</p>
         </motion.div>
 
+        {/* MediTwin+ banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="bg-primary rounded-2xl p-4 mb-6 text-primary-foreground"
+        >
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-bold text-sm">MediTwin+ Premium</p>
+              <p className="text-[11px] opacity-80 mt-0.5">Digital Twin AI • Smart Reports • Doctor Booking</p>
+            </div>
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              className="bg-primary-foreground text-primary text-xs font-bold px-4 py-2 rounded-xl"
+            >
+              Upgrade
+            </motion.button>
+          </div>
+        </motion.div>
+
         {/* Menu sections */}
         {menuSections.map((section, si) => (
           <motion.div
             key={section.title}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 + si * 0.05 }}
+            transition={{ delay: 0.2 + si * 0.05 }}
             className="mb-5"
           >
             <h2 className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-1">{section.title}</h2>
