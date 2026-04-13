@@ -27,7 +27,7 @@ const SplashScreen = () => {
           className="text-center"
         >
           <h1 className="text-4xl font-bold text-foreground tracking-tight">
-            Medi<span className="text-primary">Twin</span>
+            Medi<span className="text-primary">Read</span>
           </h1>
           <p className="text-muted-foreground mt-2 text-sm font-medium tracking-wide">
             Your Intelligent Medication Companion
