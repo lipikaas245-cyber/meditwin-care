@@ -33,13 +33,29 @@ const ScanScreen = () => {
     };
   }, []);
 
+  const speakError = () => {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance("Unable to detect clearly. Please try again.");
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+  };
+
   const handleScan = () => {
     setScanning(true);
     setStatus("scanning");
     setTimeout(() => setStatus("reading"), 1000);
     setTimeout(() => {
-      setStatus("done");
-      navigate("/result");
+      // Simulate success (90%) or failure (10%)
+      if (Math.random() > 0.1) {
+        setStatus("done");
+        navigate("/result");
+      } else {
+        setStatus("idle");
+        setScanning(false);
+        speakError();
+      }
     }, 2400);
   };
 

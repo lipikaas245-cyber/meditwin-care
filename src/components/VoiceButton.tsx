@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Volume2, Pause } from "lucide-react";
+import { Volume2, Pause, RotateCcw, VolumeX } from "lucide-react";
 
 interface VoiceButtonProps {
   text: string;
@@ -9,61 +9,112 @@ interface VoiceButtonProps {
   autoPlay?: boolean;
   showSubtitle?: boolean;
   lang?: string;
+  showControls?: boolean;
 }
 
-const VoiceButton = ({ text, size = "md", className = "", autoPlay = false, showSubtitle = false, lang = "en-US" }: VoiceButtonProps) => {
+const VoiceButton = ({
+  text,
+  size = "md",
+  className = "",
+  autoPlay = false,
+  showSubtitle = false,
+  lang = "en-US",
+  showControls = false,
+}: VoiceButtonProps) => {
   const [speaking, setSpeaking] = useState(false);
   const [subtitle, setSubtitle] = useState("");
+  const [muted, setMuted] = useState(false);
   const hasAutoPlayed = useRef(false);
+  const lastText = useRef(text);
 
-  const speak = useCallback((textToSpeak: string) => {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      utterance.rate = 0.9;
-      utterance.lang = lang;
-      utterance.onstart = () => {
-        setSpeaking(true);
-        if (showSubtitle) setSubtitle(textToSpeak);
-      };
-      utterance.onend = () => { setSpeaking(false); setSubtitle(""); };
-      utterance.onerror = () => { setSpeaking(false); setSubtitle(""); };
-      window.speechSynthesis.speak(utterance);
-    }
-  }, [lang, showSubtitle]);
+  const speak = useCallback(
+    (textToSpeak: string) => {
+      if (muted) return;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.rate = 0.9;
+        utterance.lang = lang;
+        utterance.onstart = () => {
+          setSpeaking(true);
+          if (showSubtitle) setSubtitle(textToSpeak);
+        };
+        utterance.onend = () => {
+          setSpeaking(false);
+          setSubtitle("");
+        };
+        utterance.onerror = () => {
+          setSpeaking(false);
+          setSubtitle("");
+        };
+        window.speechSynthesis.speak(utterance);
+      }
+    },
+    [lang, showSubtitle, muted]
+  );
+
+  const stop = useCallback(() => {
+    window.speechSynthesis?.cancel();
+    setSpeaking(false);
+    setSubtitle("");
+  }, []);
 
   const toggleVoice = useCallback(() => {
     if (speaking) {
-      window.speechSynthesis?.cancel();
-      setSpeaking(false);
-      setSubtitle("");
+      stop();
       return;
     }
     speak(text);
-  }, [text, speaking, speak]);
+  }, [text, speaking, speak, stop]);
 
+  const replay = useCallback(() => {
+    stop();
+    setTimeout(() => speak(text), 100);
+  }, [text, speak, stop]);
+
+  // Auto-play: only once per text
   useEffect(() => {
     if (autoPlay && !hasAutoPlayed.current && text) {
       hasAutoPlayed.current = true;
-      const timer = setTimeout(() => speak(text), 600);
+      lastText.current = text;
+      const timer = setTimeout(() => speak(text), 1200);
       return () => clearTimeout(timer);
     }
   }, [autoPlay, text, speak]);
 
+  // Reset autoPlay guard when text changes
   useEffect(() => {
-    return () => { window.speechSynthesis?.cancel(); };
+    if (text !== lastText.current) {
+      hasAutoPlayed.current = false;
+      lastText.current = text;
+    }
+  }, [text]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis?.cancel();
+    };
   }, []);
+
+  // Stop on mute
+  useEffect(() => {
+    if (muted && speaking) stop();
+  }, [muted, speaking, stop]);
 
   const iconSize = size === "sm" ? 14 : 18;
   const padding = size === "sm" ? "p-2" : "p-2.5";
 
   return (
-    <div className="relative">
+    <div className="relative flex items-center gap-1.5">
+      {/* Main play/pause */}
       <motion.button
         whileTap={{ scale: 0.9 }}
         onClick={toggleVoice}
         className={`${padding} rounded-xl transition-colors relative ${
-          speaking ? "bg-primary text-primary-foreground" : "bg-accent text-primary hover:bg-accent/80"
+          speaking
+            ? "bg-primary text-primary-foreground"
+            : "bg-accent text-primary hover:bg-accent/80"
         } ${className}`}
         aria-label={speaking ? "Stop reading" : "Read aloud"}
       >
@@ -88,6 +139,30 @@ const VoiceButton = ({ text, size = "md", className = "", autoPlay = false, show
           />
         )}
       </motion.button>
+
+      {/* Extra controls */}
+      {showControls && (
+        <>
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            onClick={replay}
+            className="p-1.5 rounded-lg bg-accent text-primary hover:bg-accent/80 transition-colors"
+            aria-label="Replay"
+          >
+            <RotateCcw size={12} />
+          </motion.button>
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            onClick={() => setMuted((m) => !m)}
+            className={`p-1.5 rounded-lg transition-colors ${
+              muted ? "bg-primary/15 text-primary" : "bg-accent text-muted-foreground hover:bg-accent/80"
+            }`}
+            aria-label={muted ? "Unmute" : "Mute"}
+          >
+            <VolumeX size={12} />
+          </motion.button>
+        </>
+      )}
 
       {/* Waveform animation */}
       {speaking && (

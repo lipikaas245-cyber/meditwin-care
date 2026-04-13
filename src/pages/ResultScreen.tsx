@@ -31,7 +31,7 @@ const ResultScreen = () => {
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-xl font-bold text-foreground">Scan Result</h1>
           <div className="flex items-center gap-3">
-            <VoiceButton text={voiceText} size="sm" autoPlay showSubtitle />
+            <VoiceButton text={voiceText} size="sm" autoPlay showSubtitle showControls />
             <motion.div
               className="w-3 h-3 rounded-full bg-success"
               animate={{ scale: [1, 1.3, 1] }}
