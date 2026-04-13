@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, AlertTriangle, Plus, Pill, Droplets, Clock, Utensils } from "lucide-react";
+import { ArrowLeft, AlertTriangle, Plus, Pill, Droplets, Clock, Utensils, Package } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import VoiceButton from "@/components/VoiceButton";
 
@@ -12,12 +12,14 @@ const medicineInfo = {
   food: "After food",
   instruction: "Swallow whole with water. Do not crush or chew.",
   warning: "Avoid taking with Aspirin. Consult your doctor if you're on blood thinners.",
+  tabletsRemaining: 2,
 };
 
-const voiceText = `${medicineInfo.name}. Take ${medicineInfo.dosage}, ${medicineInfo.timing}. ${medicineInfo.food}. ${medicineInfo.instruction} Warning: ${medicineInfo.warning}`;
+const voiceText = `You are taking ${medicineInfo.name}. Take ${medicineInfo.dosage}, ${medicineInfo.timing}. ${medicineInfo.food}. ${medicineInfo.instruction}. Warning: ${medicineInfo.warning}. ${medicineInfo.tabletsRemaining <= 3 ? `You are running low on this medicine. Only ${medicineInfo.tabletsRemaining} tablets remaining. Please refill soon.` : ""}`;
 
 const ResultScreen = () => {
   const navigate = useNavigate();
+  const isLowStock = medicineInfo.tabletsRemaining <= 3;
 
   return (
     <MobileLayout>
@@ -28,8 +30,8 @@ const ResultScreen = () => {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-xl font-bold text-foreground">Scan Result</h1>
-          <div className="flex items-center gap-2">
-            <VoiceButton text={voiceText} size="sm" />
+          <div className="flex items-center gap-3">
+            <VoiceButton text={voiceText} size="sm" autoPlay showSubtitle />
             <motion.div
               className="w-3 h-3 rounded-full bg-success"
               animate={{ scale: [1, 1.3, 1] }}
@@ -69,6 +71,33 @@ const ResultScreen = () => {
             <p className="text-[11px] text-muted-foreground mt-0.5">{medicineInfo.instruction}</p>
           </div>
         </div>
+
+        {/* Tablet count card */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2 }}
+          className={`rounded-2xl p-4 flex items-center gap-3 mb-4 ${
+            isLowStock ? "bg-primary/10 border border-primary/30" : "bg-success/10 border border-success/30"
+          }`}
+        >
+          <Package className={isLowStock ? "text-primary" : "text-success"} size={20} />
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-foreground">Tablets Remaining</p>
+            <p className={`text-2xl font-bold ${isLowStock ? "text-primary" : "text-success"}`}>
+              {medicineInfo.tabletsRemaining}
+            </p>
+          </div>
+          {isLowStock && (
+            <motion.span
+              animate={{ scale: [1, 1.05, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="text-[10px] font-bold text-primary bg-primary/15 px-2 py-1 rounded-full"
+            >
+              Refill Soon
+            </motion.span>
+          )}
+        </motion.div>
 
         {/* Warning */}
         <motion.div

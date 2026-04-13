@@ -42,7 +42,7 @@ const PatientHome = () => {
         <div>
             <p className="text-muted-foreground text-sm">{new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 17 ? "Good afternoon" : "Good evening"} 👋</p>
             <h1 className="text-2xl font-bold text-foreground">
-              Medi<span className="text-primary">Twin</span>
+              Medi<span className="text-primary">Read</span>
             </h1>
           </div>
           <MediTwinLogo size={40} />

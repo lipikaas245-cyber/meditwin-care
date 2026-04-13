@@ -22,7 +22,7 @@ const SubscriptionScreen = () => {
         <ArrowLeft size={18} /> Back
       </button>
 
-      <h1 className="text-xl font-bold text-foreground mb-1">MediTwin+</h1>
+      <h1 className="text-xl font-bold text-foreground mb-1">MediRead+</h1>
       <p className="text-xs text-muted-foreground mb-6">Unlock the full intelligent healthcare experience</p>
 
       {/* Free plan */}
@@ -49,7 +49,7 @@ const SubscriptionScreen = () => {
       >
         <div className="flex items-center justify-between mb-4">
           <div>
-            <p className="font-bold text-base">MediTwin+ Premium</p>
+            <p className="font-bold text-base">MediRead+ Premium</p>
             <p className="text-[11px] opacity-80 mt-0.5">Everything in Free, plus:</p>
           </div>
           <div className="text-right">

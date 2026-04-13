@@ -28,7 +28,7 @@ const CreditsScreen = () => {
           transition={{ delay: 0.2 }}
           className="text-2xl font-bold text-foreground mt-6"
         >
-          Medi<span className="text-primary">Twin</span>
+          Medi<span className="text-primary">Read</span>
         </motion.h1>
 
         <motion.p
@@ -46,7 +46,7 @@ const CreditsScreen = () => {
           transition={{ delay: 0.5 }}
           className="mt-10 space-y-4"
         >
-          <p className="text-sm font-semibold text-foreground">Team MediTwin</p>
+          <p className="text-sm font-semibold text-foreground">Team MediRead</p>
           <div className="space-y-1">
             {["Ravi Kumar", "Sneha Gupta", "Arjun Rao", "Priya Mehta"].map((name, i) => (
               <motion.p

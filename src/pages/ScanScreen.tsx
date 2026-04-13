@@ -1,13 +1,14 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Zap, Camera, SwitchCamera, FlashlightOff, Flashlight } from "lucide-react";
+import { ArrowLeft, Zap, Camera, FlashlightOff, Flashlight } from "lucide-react";
 
 const ScanScreen = () => {
   const navigate = useNavigate();
   const [scanning, setScanning] = useState(false);
   const [cameraActive, setCameraActive] = useState(false);
   const [flash, setFlash] = useState(false);
+  const [status, setStatus] = useState<"idle" | "scanning" | "reading" | "done">("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -34,28 +35,31 @@ const ScanScreen = () => {
 
   const handleScan = () => {
     setScanning(true);
-    setTimeout(() => navigate("/result"), 2200);
+    setStatus("scanning");
+    setTimeout(() => setStatus("reading"), 1000);
+    setTimeout(() => {
+      setStatus("done");
+      navigate("/result");
+    }, 2400);
+  };
+
+  const statusText = {
+    idle: "Align item within the frame",
+    scanning: "Hold steady while scanning…",
+    reading: "Reading medicine details…",
+    done: "Complete!",
   };
 
   return (
     <div className="min-h-screen bg-black relative flex flex-col">
-      {/* Camera feed */}
-      <video
-        ref={videoRef}
-        autoPlay
-        playsInline
-        muted
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+      <video ref={videoRef} autoPlay playsInline muted className="absolute inset-0 w-full h-full object-cover" />
 
-      {/* Fallback if no camera */}
       {!cameraActive && (
         <div className="absolute inset-0 bg-foreground/5 flex items-center justify-center">
           <Camera className="text-muted-foreground" size={48} />
         </div>
       )}
 
-      {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/40" />
 
       {/* Top bar */}
@@ -72,7 +76,6 @@ const ScanScreen = () => {
       {/* Scan frame */}
       <div className="relative z-10 flex-1 flex items-center justify-center px-10">
         <div className="relative w-full aspect-square max-w-[280px]">
-          {/* Corner brackets with glow */}
           {[
             "top-0 left-0 border-t-[3px] border-l-[3px] rounded-tl-2xl",
             "top-0 right-0 border-t-[3px] border-r-[3px] rounded-tr-2xl",
@@ -87,7 +90,6 @@ const ScanScreen = () => {
             />
           ))}
 
-          {/* Scan line */}
           {scanning && (
             <motion.div
               className="absolute left-4 right-4 h-0.5 bg-primary rounded-full"
@@ -97,23 +99,16 @@ const ScanScreen = () => {
             />
           )}
 
-          {/* Center indicator */}
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <AnimatePresence mode="wait">
               {scanning ? (
-                <motion.div
-                  key="scanning"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex flex-col items-center gap-2"
-                >
-                  <motion.div
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 0.8, repeat: Infinity }}
-                  >
+                <motion.div key="scanning" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-2">
+                  <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 0.8, repeat: Infinity }}>
                     <Zap className="text-primary drop-shadow-[0_0_8px_hsl(var(--primary)/0.6)]" size={36} />
                   </motion.div>
-                  <p className="text-white text-sm font-semibold">Analyzing…</p>
+                  <p className="text-white text-sm font-semibold">
+                    {status === "reading" ? "Reading…" : "Analyzing…"}
+                  </p>
                   <motion.div className="flex gap-1 mt-1">
                     {[0, 1, 2].map((i) => (
                       <motion.div
@@ -137,16 +132,14 @@ const ScanScreen = () => {
 
       {/* Bottom controls */}
       <div className="relative z-10 px-6 pb-10 pt-4">
-        <p className="text-white/50 text-[11px] text-center mb-4">
-          {scanning ? "Hold steady while scanning…" : "Align item within the frame"}
-        </p>
+        <p className="text-white/50 text-[11px] text-center mb-4">{statusText[status]}</p>
         <motion.button
           whileTap={{ scale: 0.92 }}
           onClick={handleScan}
           disabled={scanning}
           className="w-full py-4 bg-primary text-primary-foreground rounded-2xl font-semibold text-base shadow-elevated disabled:opacity-60 transition-opacity"
         >
-          {scanning ? "Analyzing…" : "Scan Now"}
+          {scanning ? (status === "reading" ? "Reading…" : "Analyzing…") : "Scan Now"}
         </motion.button>
       </div>
     </div>

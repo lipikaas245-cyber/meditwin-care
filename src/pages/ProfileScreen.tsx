@@ -12,7 +12,7 @@ const menuSections = [
     title: "Account",
     items: [
       { icon: Bell, label: "Notification Settings", path: null },
-      { icon: Volume2, label: "Voice Settings", desc: "TTS & language", path: null },
+      { icon: Volume2, label: "Voice Settings", desc: "TTS & language", path: "/voice-settings" },
       { icon: Users, label: "Family Mode", desc: "Manage profiles", path: null },
       { icon: Moon, label: "Appearance", desc: "Dark mode", path: null },
       { icon: Globe, label: "Language", desc: "English", path: null },
@@ -29,13 +29,13 @@ const menuSections = [
   {
     title: "Subscription",
     items: [
-      { icon: CreditCard, label: "MediTwin+", desc: "Upgrade to Premium", path: "/subscription" },
+      { icon: CreditCard, label: "MediRead+", desc: "Upgrade to Premium", path: "/subscription" },
     ],
   },
   {
     title: "About",
     items: [
-      { icon: Info, label: "Credits", desc: "About MediTwin", path: "/credits" },
+      { icon: Info, label: "Credits", desc: "About MediRead", path: "/credits" },
     ],
   },
 ];
@@ -109,8 +109,8 @@ const ProfileScreen = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-bold text-sm">MediTwin+ Premium</p>
-              <p className="text-[11px] opacity-80 mt-0.5">Digital Twin AI • Smart Reports • Doctor Booking</p>
+              <p className="font-bold text-sm">MediRead+ Premium</p>
+              <p className="text-[11px] opacity-80 mt-0.5">Voice AI • Smart Reports • Doctor Booking</p>
             </div>
             <motion.button
               whileTap={{ scale: 0.95 }}
