@@ -27,6 +27,7 @@ import SmartRemindersScreen from "./pages/SmartRemindersScreen";
 import MedicineClassificationScreen from "./pages/MedicineClassificationScreen";
 import CreditsScreen from "./pages/CreditsScreen";
 import SubscriptionScreen from "./pages/SubscriptionScreen";
+import HealthTrackingScreen from "./pages/HealthTrackingScreen";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -55,6 +56,7 @@ const App = () => (
           <Route path="/medicine-guide" element={<MedicineClassificationScreen />} />
           <Route path="/credits" element={<CreditsScreen />} />
           <Route path="/subscription" element={<SubscriptionScreen />} />
+          <Route path="/health-tracking" element={<HealthTrackingScreen />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/patient/:id" element={<PatientDetail />} />

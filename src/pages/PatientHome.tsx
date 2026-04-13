@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ScanLine, Bell, Check, Clock, MessageCircle, ChevronRight, Brain } from "lucide-react";
+import { ScanLine, Bell, Check, Clock, MessageCircle, ChevronRight, Brain, Activity } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import BottomNav from "@/components/BottomNav";
 import MediTwinLogo from "@/components/MediTwinLogo";
@@ -39,8 +39,8 @@ const PatientHome = () => {
       <div className="pb-24">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
-          <div>
-            <p className="text-muted-foreground text-sm">Good morning 👋</p>
+        <div>
+            <p className="text-muted-foreground text-sm">{new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 17 ? "Good afternoon" : "Good evening"} 👋</p>
             <h1 className="text-2xl font-bold text-foreground">
               Medi<span className="text-primary">Twin</span>
             </h1>
@@ -110,6 +110,24 @@ const PatientHome = () => {
           <div className="flex-1">
             <p className="font-semibold text-foreground text-sm">Digital Twin</p>
             <p className="text-[11px] text-muted-foreground">Adherence: 87% • Risk: Low</p>
+          </div>
+          <ChevronRight className="text-muted-foreground" size={16} />
+        </motion.button>
+
+        {/* Health Tracking quick card */}
+        <motion.button
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          onClick={() => navigate("/health-tracking")}
+          className="w-full bg-card border border-border rounded-2xl p-4 mb-6 flex items-center gap-3 text-left shadow-card"
+        >
+          <div className="w-10 h-10 rounded-xl bg-success/10 flex items-center justify-center shrink-0">
+            <Activity className="text-success" size={20} />
+          </div>
+          <div className="flex-1">
+            <p className="font-semibold text-foreground text-sm">Health Tracking</p>
+            <p className="text-[11px] text-muted-foreground">BP: 120/80 • Glucose: 95 mg/dL</p>
           </div>
           <ChevronRight className="text-muted-foreground" size={16} />
         </motion.button>
