@@ -1,8 +1,8 @@
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, AlertTriangle, Plus, Pill, Droplets, Clock, Utensils, Package } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
-import VoiceButton from "@/components/VoiceButton";
 
 const medicineInfo = {
   name: "Paracetamol 500mg",
@@ -15,11 +15,73 @@ const medicineInfo = {
   tabletsRemaining: 2,
 };
 
-const voiceText = `You are taking ${medicineInfo.name}. Take ${medicineInfo.dosage}, ${medicineInfo.timing}. ${medicineInfo.food}. ${medicineInfo.instruction}. Warning: ${medicineInfo.warning}. ${medicineInfo.tabletsRemaining <= 3 ? `You are running low on this medicine. Only ${medicineInfo.tabletsRemaining} tablets remaining. Please refill soon.` : ""}`;
+const transcriptSegments = [
+  { text: "Medicine detected:", highlight: false },
+  { text: medicineInfo.name, highlight: true },
+  { text: `Take ${medicineInfo.dosage},`, highlight: false },
+  { text: medicineInfo.timing, highlight: true },
+  { text: `${medicineInfo.food}.`, highlight: false },
+  { text: medicineInfo.instruction, highlight: false },
+  { text: `Warning: ${medicineInfo.warning}`, highlight: false },
+  ...(medicineInfo.tabletsRemaining <= 3
+    ? [{ text: `Only ${medicineInfo.tabletsRemaining} tablets remaining. Please refill soon.`, highlight: true }]
+    : []),
+];
+
+const fullVoiceText = transcriptSegments.map((s) => s.text).join(" ");
 
 const ResultScreen = () => {
   const navigate = useNavigate();
   const isLowStock = medicineInfo.tabletsRemaining <= 3;
+  const [speaking, setSpeaking] = useState(false);
+  const [activeSegment, setActiveSegment] = useState(-1);
+  const [showTranscript, setShowTranscript] = useState(false);
+  const hasSpoken = useRef(false);
+
+  const startVoice = useCallback(() => {
+    if (hasSpoken.current || !("speechSynthesis" in window)) return;
+    hasSpoken.current = true;
+
+    window.speechSynthesis.cancel();
+    setShowTranscript(true);
+
+    const utterance = new SpeechSynthesisUtterance(fullVoiceText);
+    utterance.rate = 0.85;
+    utterance.lang = "en-US";
+
+    // Animate segments roughly in sync with speech
+    const avgDuration = (fullVoiceText.length * 65) / transcriptSegments.length; // ms per segment estimate
+    let segTimers: ReturnType<typeof setTimeout>[] = [];
+
+    utterance.onstart = () => {
+      setSpeaking(true);
+      transcriptSegments.forEach((_, i) => {
+        segTimers.push(setTimeout(() => setActiveSegment(i), i * avgDuration));
+      });
+    };
+
+    utterance.onend = () => {
+      setSpeaking(false);
+      setActiveSegment(transcriptSegments.length); // all done
+    };
+    utterance.onerror = () => {
+      setSpeaking(false);
+    };
+
+    window.speechSynthesis.speak(utterance);
+
+    return () => {
+      segTimers.forEach(clearTimeout);
+    };
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(startVoice, 800);
+    return () => {
+      clearTimeout(timer);
+      window.speechSynthesis?.cancel();
+    };
+  }, [startVoice]);
 
   return (
     <MobileLayout>
@@ -30,15 +92,75 @@ const ResultScreen = () => {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-xl font-bold text-foreground">Scan Result</h1>
-          <div className="flex items-center gap-3">
-            <VoiceButton text={voiceText} size="sm" autoPlay showSubtitle showControls />
+          <div className="flex items-center gap-2">
+            {/* Voice active indicator */}
+            {speaking && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="flex items-center gap-1"
+              >
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <motion.div
+                    key={i}
+                    className="w-[3px] rounded-full bg-primary"
+                    animate={{ height: [4, 14 + Math.random() * 6, 4] }}
+                    transition={{ duration: 0.5 + i * 0.1, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                ))}
+              </motion.div>
+            )}
             <motion.div
-              className="w-3 h-3 rounded-full bg-success"
+              className={`w-3 h-3 rounded-full ${speaking ? "bg-primary" : "bg-success"}`}
               animate={{ scale: [1, 1.3, 1] }}
               transition={{ duration: 1.5, repeat: Infinity }}
             />
           </div>
         </div>
+
+        {/* Live transcript card */}
+        <AnimatePresence>
+          {showTranscript && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="bg-primary/5 border border-primary/20 rounded-2xl p-4 mb-4 overflow-hidden"
+            >
+              <div className="flex items-center gap-2 mb-2">
+                {speaking && (
+                  <motion.div
+                    className="w-2 h-2 rounded-full bg-primary"
+                    animate={{ opacity: [1, 0.3, 1] }}
+                    transition={{ duration: 0.8, repeat: Infinity }}
+                  />
+                )}
+                <p className="text-[10px] font-semibold text-primary uppercase tracking-widest">
+                  {speaking ? "Speaking…" : "Voice complete"}
+                </p>
+              </div>
+              <p className="text-sm leading-relaxed text-foreground">
+                {transcriptSegments.map((seg, i) => (
+                  <motion.span
+                    key={i}
+                    initial={{ opacity: 0.3 }}
+                    animate={{
+                      opacity: i <= activeSegment ? 1 : 0.3,
+                    }}
+                    transition={{ duration: 0.3 }}
+                    className={`${
+                      seg.highlight && i <= activeSegment
+                        ? "font-bold text-primary"
+                        : ""
+                    } ${i <= activeSegment ? "" : "text-muted-foreground"}`}
+                  >
+                    {seg.text}{" "}
+                  </motion.span>
+                ))}
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Medicine info card */}
         <div className="bg-card rounded-2xl p-5 shadow-soft space-y-4 mb-4">
