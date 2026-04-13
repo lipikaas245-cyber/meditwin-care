@@ -39,8 +39,8 @@ const PatientHome = () => {
       <div className="pb-24">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
-          <div>
-            <p className="text-muted-foreground text-sm">Good morning 👋</p>
+        <div>
+            <p className="text-muted-foreground text-sm">{new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 17 ? "Good afternoon" : "Good evening"} 👋</p>
             <h1 className="text-2xl font-bold text-foreground">
               Medi<span className="text-primary">Twin</span>
             </h1>

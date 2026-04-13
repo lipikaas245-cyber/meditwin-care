@@ -44,11 +44,24 @@ const CreditsScreen = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mt-10 space-y-3"
+          className="mt-10 space-y-4"
         >
           <p className="text-sm font-semibold text-foreground">Team MediTwin</p>
-          <p className="text-xs text-muted-foreground max-w-[240px] mx-auto">
-            Developed for ideathon / demo purpose
+          <div className="space-y-1">
+            {["Ravi Kumar", "Sneha Gupta", "Arjun Rao", "Priya Mehta"].map((name, i) => (
+              <motion.p
+                key={name}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.6 + i * 0.1 }}
+                className="text-xs text-muted-foreground"
+              >
+                {name}
+              </motion.p>
+            ))}
+          </div>
+          <p className="text-[11px] text-muted-foreground/70 mt-2">
+            Developed for Ideathon Project
           </p>
         </motion.div>
 

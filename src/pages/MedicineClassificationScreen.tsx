@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Pill, Droplets, Syringe, ChevronDown, AlertTriangle, Clock, Utensils } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import BottomNav from "@/components/BottomNav";
+import VoiceButton from "@/components/VoiceButton";
 
 type MedType = "tablet" | "liquid" | "injection";
 
@@ -112,10 +113,11 @@ const MedicineClassificationScreen = () => {
                   onClick={() => setExpandedMed(expandedMed === med.name ? null : med.name)}
                   className="w-full p-4 flex items-center justify-between text-left"
                 >
-                  <div>
+                  <div className="flex-1">
                     <p className="font-semibold text-foreground text-sm">{med.name}</p>
                     <p className="text-xs text-muted-foreground">{med.dosage}</p>
                   </div>
+                  <VoiceButton text={`${med.name}. ${med.dosage}. ${med.timing}. ${med.instructions.join(". ")}. Warning: ${med.warnings.join(". ")}`} size="sm" />
                   <motion.div animate={{ rotate: expandedMed === med.name ? 180 : 0 }}>
                     <ChevronDown className="text-muted-foreground" size={18} />
                   </motion.div>
