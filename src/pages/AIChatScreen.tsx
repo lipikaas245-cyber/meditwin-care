@@ -8,7 +8,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const botResponses: Record<string, string> = {
   default:
-    "I'm MediRead AI, your medical assistant. I can help with medicine information, side effects, dosage guidance, and more. What would you like to know?",
+    "I'm MediTwin AI, your medical assistant. I can help with medicine information, symptoms, side effects, dosage guidance, and more. What would you like to know?\n\n⚠️ *This is not a medical diagnosis. Please consult a doctor.*",
   paracetamol:
     "**Paracetamol (Acetaminophen)** is used to treat mild-moderate pain and fever.\n\n• **Dosage**: 500mg–1g every 4-6 hours\n• **Max**: 4g/day\n• **Take with**: Water, with or without food\n• ⚠️ **Avoid**: Alcohol, other paracetamol-containing medicines\n\nWould you like to add this to your schedule?",
   headache:
