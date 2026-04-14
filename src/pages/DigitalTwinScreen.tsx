@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Heart, Activity, ShieldCheck, TrendingUp, Brain, Zap } from "lucide-react";
+import { ArrowLeft, Heart, Activity, ShieldCheck, TrendingUp, Brain, Zap, AlertTriangle, Clock } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import BottomNav from "@/components/BottomNav";
 
@@ -16,6 +16,14 @@ const predictions = [
   { text: "You tend to miss evening doses on weekends", type: "pattern" as const },
   { text: "Recovery rate improving — 12% better than last month", type: "positive" as const },
   { text: "Suggest taking Vitamin D with breakfast for better absorption", type: "suggestion" as const },
+  { text: "Predicted adherence next week: 91% if current trend continues", type: "positive" as const },
+];
+
+const behaviorPatterns = [
+  { label: "Morning adherence", value: 95, color: "bg-success" },
+  { label: "Afternoon adherence", value: 78, color: "bg-warning" },
+  { label: "Evening adherence", value: 62, color: "bg-primary" },
+  { label: "Weekend consistency", value: 55, color: "bg-primary" },
 ];
 
 const predictionStyles = {
@@ -78,6 +86,32 @@ const DigitalTwinScreen = () => {
           ))}
         </div>
 
+        {/* Behavior patterns */}
+        <div className="bg-card rounded-xl p-4 shadow-card mb-6">
+          <div className="flex items-center gap-2 mb-3">
+            <Clock className="text-primary" size={16} />
+            <h2 className="text-sm font-semibold text-foreground">Behavior Patterns</h2>
+          </div>
+          <div className="space-y-3">
+            {behaviorPatterns.map(({ label, value, color }, i) => (
+              <div key={label}>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-muted-foreground">{label}</span>
+                  <span className="font-semibold text-foreground">{value}%</span>
+                </div>
+                <div className="h-2 bg-accent rounded-full overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${value}%` }}
+                    transition={{ duration: 0.6, delay: i * 0.1 }}
+                    className={`h-full rounded-full ${color}`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Scenario simulation */}
         <div className="bg-card rounded-xl p-4 shadow-card mb-6">
           <div className="flex items-center gap-2 mb-3">
@@ -93,7 +127,7 @@ const DigitalTwinScreen = () => {
                   scenario === s ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground"
                 }`}
               >
-                {s === "current" ? "Current Behavior" : "Improved Behavior"}
+                {s === "current" ? "Current" : "Improved"}
               </button>
             ))}
           </div>
@@ -135,6 +169,13 @@ const DigitalTwinScreen = () => {
               <p className="text-sm text-foreground">{p.text}</p>
             </motion.div>
           ))}
+        </div>
+
+        {/* Safety */}
+        <div className="mt-6 bg-secondary rounded-xl p-3 text-center">
+          <p className="text-[10px] text-muted-foreground">
+            ⚠️ MediTwin is a supportive healthcare assistant and not a replacement for professional medical advice.
+          </p>
         </div>
       </div>
       <BottomNav />

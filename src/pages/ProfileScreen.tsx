@@ -29,13 +29,13 @@ const menuSections = [
   {
     title: "Subscription",
     items: [
-      { icon: CreditCard, label: "MediRead+", desc: "Upgrade to Premium", path: "/subscription" },
+      { icon: CreditCard, label: "MediTwin+", desc: "Upgrade to Premium", path: "/subscription" },
     ],
   },
   {
     title: "About",
     items: [
-      { icon: Info, label: "Credits", desc: "About MediRead", path: "/credits" },
+      { icon: Info, label: "Credits", desc: "About MediTwin", path: "/credits" },
     ],
   },
 ];
@@ -109,7 +109,7 @@ const ProfileScreen = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-bold text-sm">MediRead+ Premium</p>
+              <p className="font-bold text-sm">MediTwin+ Premium</p>
               <p className="text-[11px] opacity-80 mt-0.5">Voice AI • Smart Reports • Doctor Booking</p>
             </div>
             <motion.button
