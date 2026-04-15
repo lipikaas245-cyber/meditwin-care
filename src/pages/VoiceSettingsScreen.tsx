@@ -1,111 +1,131 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Volume2, Play, Check } from "lucide-react";
+import { ArrowLeft, Check, Mic, MicOff, Globe } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
+import BottomNav from "@/components/BottomNav";
+import { useLanguage, LangCode } from "@/contexts/LanguageContext";
 
 const languages = [
-  { code: "en-US", label: "English", sample: "Take your medicine now" },
-  { code: "hi-IN", label: "Hindi", sample: "अपनी दवा अब लें" },
-  { code: "kn-IN", label: "Kannada", sample: "ಈಗ ನಿಮ್ಮ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ" },
-  { code: "ta-IN", label: "Tamil", sample: "இப்போது உங்கள் மருந்தை எடுங்கள்" },
-  { code: "te-IN", label: "Telugu", sample: "ఇప్పుడు మీ మందు తీసుకోండి" },
-];
-
-const tones = [
-  { id: "friendly", label: "Friendly", rate: 0.9, pitch: 1.1 },
-  { id: "formal", label: "Formal", rate: 0.85, pitch: 0.95 },
+  { code: "en" as LangCode, label: "English", native: "English", sample: "Take your medicine after food" },
+  { code: "hi" as LangCode, label: "Hindi", native: "हिन्दी", sample: "खाने के बाद अपनी दवा लें" },
+  { code: "kn" as LangCode, label: "Kannada", native: "ಕನ್ನಡ", sample: "ಊಟದ ನಂತರ ನಿಮ್ಮ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ" },
 ];
 
 const VoiceSettingsScreen = () => {
   const navigate = useNavigate();
-  const [selectedLang, setSelectedLang] = useState("en-US");
-  const [selectedTone, setSelectedTone] = useState("friendly");
+  const { lang, setLang, speak, tr } = useLanguage();
+  const [listening, setListening] = useState(false);
+  const [transcript, setTranscript] = useState("");
+  const recognitionRef = useRef<any>(null);
 
-  const preview = (text: string, lang: string) => {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const tone = tones.find((t) => t.id === selectedTone)!;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = lang;
-      utterance.rate = tone.rate;
-      utterance.pitch = tone.pitch;
-      window.speechSynthesis.speak(utterance);
-    }
+  // Voice command recognition
+  const startListening = () => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) return;
+
+    const recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = "en-US";
+    recognitionRef.current = recognition;
+
+    recognition.onresult = (event: any) => {
+      const text = event.results[0][0].transcript.toLowerCase();
+      setTranscript(text);
+      setListening(false);
+
+      if (text.includes("hindi") || text.includes("हिन्दी")) {
+        setLang("hi");
+      } else if (text.includes("kannada") || text.includes("ಕನ್ನಡ")) {
+        setLang("kn");
+      } else if (text.includes("english")) {
+        setLang("en");
+      }
+    };
+
+    recognition.onerror = () => setListening(false);
+    recognition.onend = () => setListening(false);
+
+    recognition.start();
+    setListening(true);
+  };
+
+  const stopListening = () => {
+    recognitionRef.current?.stop();
+    setListening(false);
   };
 
   return (
     <MobileLayout>
-      <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-muted-foreground mb-4">
-        <ArrowLeft size={18} /> Back
-      </button>
+      <div className="pb-20">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-muted-foreground mb-4">
+          <ArrowLeft size={18} /> Back
+        </button>
 
-      <h1 className="text-xl font-bold text-foreground mb-1">Voice Settings</h1>
-      <p className="text-xs text-muted-foreground mb-6">Choose language and tone for voice instructions</p>
+        <h1 className="text-xl font-bold text-foreground mb-1">{tr("voice_language")}</h1>
+        <p className="text-sm text-muted-foreground mb-6">Choose your preferred language for voice and text</p>
 
-      {/* Language selection */}
-      <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Language</h2>
-      <div className="space-y-2 mb-6">
-        {languages.map(({ code, label, sample }, i) => (
+        {/* Voice command section */}
+        <div className="bg-accent rounded-2xl p-5 mb-6 text-center">
+          <p className="text-sm font-medium text-accent-foreground mb-3">Say a command like:</p>
+          <p className="text-sm text-muted-foreground italic mb-4">"Change language to Hindi" or "Switch to Kannada"</p>
           <motion.button
-            key={code}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.05 }}
-            onClick={() => setSelectedLang(code)}
-            className={`w-full rounded-xl p-4 flex items-center gap-3 transition-colors ${
-              selectedLang === code ? "bg-primary/10 border border-primary/30" : "bg-card shadow-card"
+            whileTap={{ scale: 0.9 }}
+            onClick={listening ? stopListening : startListening}
+            className={`w-16 h-16 rounded-full mx-auto flex items-center justify-center shadow-elevated ${
+              listening ? "bg-destructive text-destructive-foreground animate-pulse" : "bg-primary text-primary-foreground"
             }`}
           >
-            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-              selectedLang === code ? "bg-primary text-primary-foreground" : "bg-accent text-primary"
-            }`}>
-              {selectedLang === code ? <Check size={14} /> : <Volume2 size={14} />}
-            </div>
-            <div className="flex-1 text-left">
-              <p className="font-semibold text-foreground text-sm">{label}</p>
-              <p className="text-[11px] text-muted-foreground">{sample}</p>
-            </div>
-            <button
-              onClick={(e) => { e.stopPropagation(); preview(sample, code); }}
-              className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center"
+            {listening ? <MicOff size={24} /> : <Mic size={24} />}
+          </motion.button>
+          {listening && <p className="text-sm text-primary font-medium mt-3">Listening...</p>}
+          {transcript && !listening && (
+            <p className="text-sm text-muted-foreground mt-3">Heard: "{transcript}"</p>
+          )}
+        </div>
+
+        {/* Language selection */}
+        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Select Language</h2>
+        <div className="space-y-3 mb-6">
+          {languages.map(({ code, label, native, sample }, i) => (
+            <motion.button
+              key={code}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.06 }}
+              onClick={() => setLang(code)}
+              className={`w-full rounded-2xl p-5 flex items-center gap-4 transition-colors ${
+                lang === code ? "bg-primary/10 border-2 border-primary" : "bg-card shadow-card border border-border"
+              }`}
             >
-              <Play className="text-primary" size={12} />
-            </button>
-          </motion.button>
-        ))}
-      </div>
+              <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${
+                lang === code ? "bg-primary text-primary-foreground" : "bg-accent text-primary"
+              }`}>
+                {lang === code ? <Check size={18} /> : <Globe size={18} />}
+              </div>
+              <div className="flex-1 text-left">
+                <p className="font-bold text-foreground text-base">{label}</p>
+                <p className="text-sm text-muted-foreground">{native}</p>
+                <p className="text-sm text-muted-foreground mt-1 italic">"{sample}"</p>
+              </div>
+            </motion.button>
+          ))}
+        </div>
 
-      {/* Tone selection */}
-      <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Tone</h2>
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        {tones.map(({ id, label }) => (
-          <motion.button
-            key={id}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setSelectedTone(id)}
-            className={`rounded-xl p-4 text-center transition-colors ${
-              selectedTone === id
-                ? "bg-primary text-primary-foreground shadow-elevated"
-                : "bg-card shadow-card text-foreground"
-            }`}
-          >
-            <p className="font-semibold text-sm">{label}</p>
-          </motion.button>
-        ))}
+        {/* Preview */}
+        <motion.button
+          whileTap={{ scale: 0.95 }}
+          onClick={() => {
+            const l = languages.find(l => l.code === lang)!;
+            speak(l.sample);
+          }}
+          className="w-full py-4 bg-primary text-primary-foreground rounded-2xl font-semibold text-base shadow-elevated"
+        >
+          🔊 Preview Voice
+        </motion.button>
       </div>
-
-      {/* Preview */}
-      <motion.button
-        whileTap={{ scale: 0.95 }}
-        onClick={() => {
-          const lang = languages.find((l) => l.code === selectedLang)!;
-          preview(lang.sample, lang.code);
-        }}
-        className="w-full py-4 bg-primary text-primary-foreground rounded-2xl font-semibold text-base shadow-elevated flex items-center justify-center gap-2"
-      >
-        <Play size={18} /> Preview Voice
-      </motion.button>
+      <BottomNav />
     </MobileLayout>
   );
 };
