@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import SplashScreen from "./pages/SplashScreen";
 import PatientHome from "./pages/PatientHome";
 import ScanScreen from "./pages/ScanScreen";
@@ -31,12 +32,14 @@ import HealthTrackingScreen from "./pages/HealthTrackingScreen";
 import VoiceSettingsScreen from "./pages/VoiceSettingsScreen";
 import RewardsScreen from "./pages/RewardsScreen";
 import InsulinFoodSyncScreen from "./pages/InsulinFoodSyncScreen";
+import CheckupReportsScreen from "./pages/CheckupReportsScreen";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <LanguageProvider>
     <TooltipProvider>
       <Toaster />
       <Sonner />
@@ -63,6 +66,7 @@ const App = () => (
           <Route path="/voice-settings" element={<VoiceSettingsScreen />} />
           <Route path="/rewards" element={<RewardsScreen />} />
           <Route path="/insulin-sync" element={<InsulinFoodSyncScreen />} />
+          <Route path="/checkup-reports" element={<CheckupReportsScreen />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/patient/:id" element={<PatientDetail />} />
@@ -74,6 +78,7 @@ const App = () => (
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
+    </LanguageProvider>
   </QueryClientProvider>
 );
 
