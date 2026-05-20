@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEON ULTRA · Super Tic Tac Toe</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <span class="orb orb1"></span>
+    <span class="orb orb2"></span>
+    <span class="orb orb3"></span>
+  </div>
+
+  <!-- Intro / Loading -->
+  <div id="intro" class="intro">
+    <div class="intro-inner">
+      <h1 class="intro-title">SUPER<span>·</span>TTT</h1>
+      <p class="intro-sub">Neon Ultra Edition</p>
+      <div class="loader"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <main id="app" class="app hidden">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="logo">
+        <div class="logo-mark">✦</div>
+        <div>
+          <h1>Super Tic Tac Toe</h1>
+          <p class="tag">9 boards. 1 winner. Infinite glow.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button id="soundToggle" class="icon-btn" title="Toggle sound">🔊</button>
+        <button id="settingsToggle" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Settings panel -->
+    <section id="settings" class="panel glass hidden">
+      <div class="panel-grid">
+        <div>
+          <label class="lbl">Mode</label>
+          <div class="seg" id="modeSel">
+            <button data-val="pvp" class="active">2 Players</button>
+            <button data-val="ai">Vs AI</button>
+          </div>
+        </div>
+        <div id="diffWrap">
+          <label class="lbl">AI Difficulty</label>
+          <div class="seg" id="diffSel">
+            <button data-val="easy">Easy</button>
+            <button data-val="medium" class="active">Medium</button>
+            <button data-val="hard">Hard</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Player 1 (X)</label>
+          <input id="p1name" maxlength="14" value="Player 1"/>
+        </div>
+        <div>
+          <label class="lbl">Player 2 (O)</label>
+          <input id="p2name" maxlength="14" value="Player 2"/>
+        </div>
+      </div>
+
+      <label class="lbl">Theme</label>
+      <div id="themeCarousel" class="themes"></div>
+
+      <div class="panel-actions">
+        <button id="startBtn" class="btn primary">Start Match</button>
+        <button id="resetMatchBtn" class="btn ghost">Reset Match</button>
+      </div>
+    </section>
+
+    <!-- Scoreboard + turn -->
+    <section class="status">
+      <div class="score glass">
+        <div class="score-cell" id="scoreX">
+          <span class="who x-color"><span class="sym" id="symXmini">X</span> <em id="nameX">Player 1</em></span>
+          <strong id="winsX">0</strong>
+        </div>
+        <div class="score-cell draws">
+          <span>Draws</span>
+          <strong id="winsD">0</strong>
+        </div>
+        <div class="score-cell" id="scoreO">
+          <span class="who o-color"><span class="sym" id="symOmini">O</span> <em id="nameO">Player 2</em></span>
+          <strong id="winsO">0</strong>
+        </div>
+      </div>
+      <div class="turn glass" id="turnIndicator">
+        <span class="dot"></span>
+        <span><em id="turnName">Player 1</em>'s turn — <span id="turnSym">X</span></span>
+      </div>
+    </section>
+
+    <!-- Main board -->
+    <section class="board-wrap">
+      <div id="superBoard" class="super-board"></div>
+    </section>
+
+    <!-- Controls + History -->
+    <section class="controls">
+      <button id="undoBtn" class="btn ghost">↶ Undo</button>
+      <button id="restartBtn" class="btn primary">↻ Restart Game</button>
+      <button id="historyToggle" class="btn ghost">📜 Moves</button>
+    </section>
+
+    <aside id="historyPanel" class="history glass hidden">
+      <h3>Move History</h3>
+      <ol id="historyList"></ol>
+    </aside>
+
+    <footer class="footer">
+      Built with ♥ · Neon Ultra · Super Tic Tac Toe
+    </footer>
+  </main>
+
+  <!-- Winner overlay -->
+  <div id="winnerOverlay" class="overlay hidden">
+    <canvas id="confetti"></canvas>
+    <div class="winner-card glass">
+      <h2 id="winnerTitle">Player 1 wins!</h2>
+      <p id="winnerSub">Match claimed.</p>
+      <div class="winner-actions">
+        <button id="winRestart" class="btn primary">Play Again</button>
+        <button id="winClose" class="btn ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
