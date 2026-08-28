@@ -14,7 +14,119 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      medicines: {
+        Row: {
+          brand_name: string | null
+          created_at: string
+          dosage_form: string | null
+          generic_name: string | null
+          id: string
+          instructions: string | null
+          manufacturer: string | null
+          name: string
+          strength: string | null
+          translations: Json
+          updated_at: string
+          warnings: string | null
+        }
+        Insert: {
+          brand_name?: string | null
+          created_at?: string
+          dosage_form?: string | null
+          generic_name?: string | null
+          id?: string
+          instructions?: string | null
+          manufacturer?: string | null
+          name: string
+          strength?: string | null
+          translations?: Json
+          updated_at?: string
+          warnings?: string | null
+        }
+        Update: {
+          brand_name?: string | null
+          created_at?: string
+          dosage_form?: string | null
+          generic_name?: string | null
+          id?: string
+          instructions?: string | null
+          manufacturer?: string | null
+          name?: string
+          strength?: string | null
+          translations?: Json
+          updated_at?: string
+          warnings?: string | null
+        }
+        Relationships: []
+      }
+      scan_history: {
+        Row: {
+          confidence_score: number | null
+          created_at: string
+          detected_text: string | null
+          id: string
+          language_used: string
+          medicine_id: string | null
+          scan_status: string
+          scanned_at: string
+          user_id: string | null
+        }
+        Insert: {
+          confidence_score?: number | null
+          created_at?: string
+          detected_text?: string | null
+          id?: string
+          language_used?: string
+          medicine_id?: string | null
+          scan_status?: string
+          scanned_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          confidence_score?: number | null
+          created_at?: string
+          detected_text?: string | null
+          id?: string
+          language_used?: string
+          medicine_id?: string | null
+          scan_status?: string
+          scanned_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scan_history_medicine_id_fkey"
+            columns: ["medicine_id"]
+            isOneToOne: false
+            referencedRelation: "medicines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_settings: {
+        Row: {
+          created_at: string
+          id: string
+          preferred_language: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          preferred_language?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          preferred_language?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
